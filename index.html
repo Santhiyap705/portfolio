@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Santhiya — Portfolio (Data &amp; AI)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-dark: #070814;
+      --card-bg: rgba(18, 20, 42, 0.78);
+      --card-border: rgba(139, 92, 246, 0.34);
+      --card-hover: rgba(27, 29, 62, 0.92);
+      --cyan: #22d3ee;
+      --violet: #a855f7;
+      --accent-glow: linear-gradient(90deg, #14b8a6 0%, #38bdf8 48%, #a855f7 100%);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-soft: #cbd5e1;
+      --radius: 14px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    body {
+      position: relative;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse at 18% 22%, rgba(34, 211, 238, 0.16) 0%, transparent 45%),
+        radial-gradient(ellipse at 85% 28%, rgba(168, 85, 247, 0.2) 0%, transparent 48%),
+        radial-gradient(ellipse at 50% 100%, rgba(79, 70, 229, 0.18) 0%, transparent 60%),
+        #070814;
+    }
+
+    /* Animated Constellation Canvas */
+    #constellation {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Floating Pill Navbar */
+    header {
+      position: fixed;
+      top: 16px;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      padding: 0 18px;
+      pointer-events: none;
+    }
+
+    nav {
+      pointer-events: auto;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(15, 17, 36, 0.82);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(139, 92, 246, 0.28);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: none;
+      border: none;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #22d3ee 0%, #8b5cf6 100%);
+      box-shadow: 0 0 16px rgba(139, 92, 246, 0.55);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #060713;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--text-soft);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 400;
+      cursor: pointer;
+      padding: 6px 2px;
+      position: relative;
+      transition: color 0.2s ease;
+    }
+
+    .nav-btn:hover,
+    .nav-btn.active {
+      color: var(--cyan);
+      font-weight: 500;
+    }
+
+    .nav-btn.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 100%;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--cyan), var(--violet));
+      box-shadow: 0 0 10px rgba(34, 211, 238, 0.75);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 24px;
+      border-radius: 10px;
+      background: var(--accent-glow);
+      color: #050712;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.35), 0 0 24px rgba(168, 85, 247, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 32px rgba(34, 211, 238, 0.55), 0 0 28px rgba(168, 85, 247, 0.45);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 24px;
+      border-radius: 10px;
+      background: rgba(20, 18, 43, 0.85);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      border: 1px solid rgba(168, 85, 247, 0.55);
+      cursor: pointer;
+      box-shadow: 0 0 18px rgba(168, 85, 247, 0.22);
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--cyan);
+      background: rgba(31, 26, 66, 0.95);
+      transform: translateY(-2px);
+    }
+
+    .nav-connect {
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+    }
+
+    /* Tab Pages */
+    main {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+    }
+
+    .page-section {
+      display: none;
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 120px 24px 80px;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    #home.page-section.active {
+      display: flex;
+      min-height: 100vh;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding-top: 90px;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.85rem, 4vw, 2.5rem);
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--cyan), #c084fc);
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .section-header p {
+      max-width: 640px;
+      margin: 0 auto;
+      color: var(--text-soft);
+      font-size: 0.96rem;
+      line-height: 1.65;
+    }
+
+    /* Hero */
+    .hero-title {
+      font-size: clamp(2.3rem, 5.2vw, 3.85rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+
+    .hero-title span {
+      background: linear-gradient(90deg, var(--cyan), #c084fc);
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+      color: var(--cyan);
+      font-weight: 400;
+      margin-bottom: 34px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* About */
+    .about-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 32px;
+      backdrop-filter: blur(12px);
+      line-height: 1.8;
+      color: var(--text-soft);
+      font-size: 0.99rem;
+      max-width: 820px;
+      margin: 0 auto;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Accordions (Skills & Projects) */
+    .accordion-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    .accordion-item {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      backdrop-filter: blur(12px);
+      overflow: hidden;
+      transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .accordion-item:hover {
+      border-color: rgba(34, 211, 238, 0.55);
+      background: var(--card-hover);
+      box-shadow: 0 0 24px rgba(139, 92, 246, 0.16);
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+      cursor: pointer;
+      gap: 16px;
+    }
+
+    .accordion-icon {
+      font-size: 1.35rem;
+      font-weight: 400;
+      color: var(--cyan);
+      flex-shrink: 0;
+    }
+
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.35s ease;
+      padding: 0 24px;
+    }
+
+    .accordion-item.open .accordion-content {
+      padding: 0 24px 22px;
+    }
+
+    .skill-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .skill-bar-item {
+      background: rgba(34, 211, 238, 0.07);
+      border: 1px solid rgba(139, 92, 246, 0.28);
+      border-radius: 8px;
+      padding: 10px 14px;
+      color: var(--text-soft);
+      font-size: 0.9rem;
+    }
+
+    .project-desc {
+      color: var(--text-soft);
+      font-size: 0.93rem;
+      line-height: 1.65;
+      margin-bottom: 14px;
+    }
+
+    .project-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(168, 85, 247, 0.16);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      color: #e0f2fe;
+    }
+
+    .project-link-btn {
+      background: none;
+      border: none;
+      color: var(--cyan);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .project-link-btn:hover {
+      color: #d8b4fe;
+    }
+
+    /* Experience Grid */
+    .exp-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .exp-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 28px;
+      backdrop-filter: blur(12px);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .exp-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(34, 211, 238, 0.55);
+      box-shadow: 0 12px 30px rgba(139, 92, 246, 0.2);
+    }
+
+    .exp-card h3 {
+      color: var(--cyan);
+      font-size: 1.22rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .exp-org {
+      color: var(--text-main);
+      font-size: 0.95rem;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .exp-date {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-bottom: 18px;
+    }
+
+    .exp-card ul {
+      padding-left: 18px;
+      color: var(--text-soft);
+      font-size: 0.9rem;
+      line-height: 1.65;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Contact Section */
+    .contact-grid {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .contact-item {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 22px 26px;
+      backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .contact-item:hover {
+      border-color: rgba(34, 211, 238, 0.55);
+      transform: translateY(-2px);
+    }
+
+    .contact-label {
+      color: var(--cyan);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .contact-value {
+      color: var(--text-main);
+      font-size: 1rem;
+      text-decoration: none;
+      word-break: break-word;
+    }
+
+    a.contact-value:hover {
+      color: #d8b4fe;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* Project Detail Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 6, 16, 0.84);
+      backdrop-filter: blur(8px);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #10122b;
+      border: 1px solid rgba(168, 85, 247, 0.5);
+      border-radius: 16px;
+      max-width: 600px;
+      width: 100%;
+      padding: 30px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7), 0 0 36px rgba(34, 211, 238, 0.14);
+      animation: fadeIn 0.25s ease;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .modal-header h3 {
+      color: var(--cyan);
+      font-size: 1.28rem;
+      line-height: 1.35;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      color: var(--text-soft);
+      font-size: 1.6rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      color: var(--text-main);
+    }
+
+    .modal-body p {
+      color: var(--text-soft);
+      line-height: 1.7;
+      margin-bottom: 18px;
+      font-size: 0.95rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 820px) {
+      nav {
+        border-radius: 20px;
+        flex-wrap: wrap;
+      }
+
+      .exp-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        gap: 12px;
+      }
+
+      .nav-btn {
+        font-size: 0.82rem;
+      }
+
+      .page-section {
+        padding: 130px 18px 60px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="constellation"></canvas>
+
+  <!-- Floating Pill Navbar -->
+  <header>
+    <nav>
+      <button class="brand" type="button" data-tab="home">
+        <span class="brand-mark">S</span>
+        <span>Santhiya</span>
+      </button>
+      <ul class="nav-links">
+        <li><button class="nav-btn active" data-tab="home">Home</button></li>
+        <li><button class="nav-btn" data-tab="about">About</button></li>
+        <li><button class="nav-btn" data-tab="skills">Skills</button></li>
+        <li><button class="nav-btn" data-tab="experience">Experience</button></li>
+        <li><button class="nav-btn" data-tab="projects">Projects</button></li>
+      </ul>
+      <button class="btn-primary nav-connect" data-tab="contact">Contact</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HOME TAB -->
+    <section id="home" class="page-section active">
+      <h1 class="hero-title">Hey there, I'm <span>Santhiya</span>.</h1>
+      <p class="hero-subtitle">Data Analyst • Machine Learning • AI Applications</p>
+      <div class="hero-actions">
+        <button class="btn-primary" data-tab="projects">View Projects</button>
+        <button class="btn-secondary" data-tab="contact">Contact</button>
+      </div>
+    </section>
+
+    <!-- ABOUT TAB -->
+    <section id="about" class="page-section">
+      <div class="section-header">
+        <h2>About Me</h2>
+        <p>A curious explorer turning raw data into meaningful stories and intelligent systems.</p>
+      </div>
+      <div class="about-card">
+        <p>
+          I specialize in data analytics, with an interest in machine learning and creating AI-powered applications.
+          From designing interactive dashboards to building predictive models,
+          I love solving real-world problems with clean code and data-driven thinking.
+        </p>
+      </div>
+    </section>
+
+    <!-- SKILLS TAB -->
+    <section id="skills" class="page-section">
+      <div class="section-header">
+        <h2>Tech &amp; Tools I Love</h2>
+        <p>
+          "Raw data is dark matter until the right tools light it up.
+          Here's the constellation behind my analytics and AI work. ✨"
+        </p>
+      </div>
+
+      <div class="accordion-list">
+        <div class="accordion-item open">
+          <button class="accordion-trigger" type="button">
+            <span>Programming &amp; Core Languages</span>
+            <span class="accordion-icon">−</span>
+          </button>
+          <div class="accordion-content">
+            <div class="skill-bars">
+              <div class="skill-bar-item">Python</div>
+              <div class="skill-bar-item">SQL</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-trigger" type="button">
+            <span>Machine Learning &amp; Deep Learning</span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-content">
+            <div class="skill-bars">
+              <div class="skill-bar-item">Supervised / Unsupervised Learning</div>
+              <div class="skill-bar-item">Regression &amp; Classification Algorithms</div>
+              <div class="skill-bar-item">Neural Networks (CNN)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-trigger" type="button">
+            <span>Tools &amp; Frameworks</span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-content">
+            <div class="skill-bars">
+              <div class="skill-bar-item">Pandas</div>
+              <div class="skill-bar-item">NumPy</div>
+              <div class="skill-bar-item">Matplotlib &amp; Seaborn</div>
+              <div class="skill-bar-item">Scikit-learn</div>
+              <div class="skill-bar-item">Power BI &amp; Excel</div>
+              <div class="skill-bar-item">Jupyter Notebook &amp; Google Colab</div>
+              <div class="skill-bar-item">Git, GitHub &amp; VS Code</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-trigger" type="button">
+            <span>Deployment &amp; Production</span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-content">
+            <div class="skill-bars">
+              <div class="skill-bar-item">GitHub</div>
+              <div class="skill-bar-item">Streamlit Cloud</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE TAB -->
+    <section id="experience" class="page-section">
+      <div class="section-header">
+        <h2>Chapters in My Galaxy</h2>
+        <p>Coordinates of my career — places, teams, and lessons that mapped who I am today. ✨</p>
+      </div>
+
+      <div class="exp-grid">
+        <article class="exp-card">
+          <h3>Data Analyst Intern</h3>
+          <div class="exp-org">Bright Ui Technologies</div>
+          <div class="exp-date">Dec 2025 - June 2026</div>
+          <ul>
+            <li>Completed a six-month internship in a real-time IT environment.</li>
+            <li>Gained practical experience in data collection, data cleaning, validation, and annotation.</li>
+            <li>Worked with datasets and supported AI/ML model training activities while improving technical and analytical skills.</li>
+          </ul>
+        </article>
+
+        <article class="exp-card">
+          <h3>Junior Data Analyst</h3>
+          <div class="exp-org">Bright Ui Technologies</div>
+          <div class="exp-date">June 2026 - Present</div>
+          <ul>
+            <li>Work on real-time data-related projects involving dataset collection, organization, preprocessing, and quality validation.</li>
+            <li>Supported AI/ML capstone development and contributed to AI training data preparation and annotation tasks.</li>
+            <li>Developed practical knowledge of data management, accuracy checks, and project workflows.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROJECTS TAB -->
+    <section id="projects" class="page-section">
+      <div class="section-header">
+        <h2>Wanna See What I've Built?</h2>
+        <p>
+          Each project is a new adventure — click any project below to view its details. ✨
+        </p>
+      </div>
+
+      <div class="accordion-list" id="projects-container"></div>
+    </section>
+
+    <!-- CONTACT TAB -->
+    <section id="contact" class="page-section">
+      <div class="section-header">
+        <h2>Contact</h2>
+        <p>Feel free to reach out for collaborations, opportunities, or a quick chat.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-item">
+          <span class="contact-label">Email</span>
+          <a href="mailto:santhiyap705@gmail.com" class="contact-value">santhiyap705@gmail.com</a>
+        </div>
+        <div class="contact-item">
+          <span class="contact-label">LinkedIn</span>
+          <a href="https://linkedin.com/in/santhiya-p-2006ps" target="_blank" rel="noopener" class="contact-value">
+            linkedin.com/in/santhiya-p-2006ps
+          </a>
+        </div>
+        <div class="contact-item">
+          <span class="contact-label">Location</span>
+          <span class="contact-value">Coimbatore, Tamil Nadu, India</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Project Detail Modal -->
+  <div class="modal-overlay" id="projectModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modalTitle">Project Title</h3>
+        <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="modalDescription"></p>
+        <div class="project-meta" id="modalTags"></div>
+        <div class="modal-actions" id="modalActions"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const myProjects = [
+      {
+        title: "Warehouse AI – Demand Forecasting & Inventory Optimization",
+        description:
+          "Developed a dashboard to forecast product demand and analyze inventory risk from historical sales data. Implemented stockout analysis and recommendations for safety stock, reorder points, and order quantities. Evaluated forecasting models, with LightGBM achieving an MAE of 2.57.",
+        tags: ["Python", "LightGBM", "Streamlit"],
+        repos: [
+          { label: "View Code", url: "https://github.com/Santhiyap705/warehouse-ai" }
+        ],
+        demo: "https://warehouse-ai-mycupfnlwzghufb3w8bgsy.streamlit.app/"
+      },
+      {
+        title: "Mutual Fund Analysis & Recommendation System",
+        description:
+          "Built an end-to-end analytics web application to process, rank, and visualize mutual fund performance using filtering, grouping, and aggregation on CSV datasets. Developed a recommendation engine that suggests funds based on user preferences and risk profile, deployed via Streamlit.",
+        tags: ["Python", "Streamlit", "Pandas", "Scikit-learn", "Plotly"],
+        repos: [
+          { label: "View Code", url: "https://github.com/Santhiyap705/smart-mutual-fund-analysis" }
+        ],
+        demo: "https://smart-mutual-fund-analysis-8wg7it4r4njz4wd2hvqhqm.streamlit.app/"
+      },
+      {
+        title: "DocuPulse AI — Multi-PDF RAG Q&A Studio",
+        description:
+          "An interactive, real-time document intelligence app that lets users upload multiple PDFs and ask strictly grounded questions with page-level citations.",
+        tags: ["Google Gemini API", "Python", "LangChain", "Streamlit"],
+        repos: [
+          { label: "View Code", url: "https://github.com/Santhiyap705/docupulse-ai-pdf-QA" }
+        ],
+        demo: "https://docupulse-ai-pdf-app-ns.streamlit.app/"
+      },
+      {
+        title: "InsightPilot — Autonomous AI Data Analyst",
+        description:
+          "InsightPilot is an agentic analytics web app that lets users upload CSV sales datasets and ask plain-English business questions—no SQL required.",
+        tags: ["Python", "LangChain", "Gemini"],
+        repos: [
+          { label: "View Code", url: "https://github.com/Santhiyap705/InsightPilot" }
+        ],
+        demo: "https://insightpilot-ns.streamlit.app/"
+      },
+      {
+        title: "Business Intelligence Dashboards",
+        description:
+          "Built a Power BI sales performance dashboard tracking key KPIs: revenue trends, regional performance, and product-level metrics. Created Excel dashboards for Call Center reporting and Sales & Shipping analysis using pivot tables, slicers, filters, and charts.",
+        tags: ["Power BI", "Excel"],
+        repos: [
+          { label: "Sales & Shipping", url: "https://github.com/Santhiyap705/Sales-Shipping-Analysis-Dashboard" },
+          { label: "Sales Performance", url: "https://github.com/Santhiyap705/Sales_Performance_dashboard" },
+          { label: "Call Center", url: "https://github.com/Santhiyap705/call-center-dashboard" }
+        ],
+        demo: ""
+      }
+    ];
+
+    function showTab(tabId) {
+      document.querySelectorAll('.page-section').forEach((section) => {
+        section.classList.toggle('active', section.id === tabId);
+      });
+
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      setTimeout(() => {
+        document.querySelectorAll('.accordion-item.open').forEach(updateAccordionHeight);
+      }, 50);
+    }
+
+    document.querySelectorAll('[data-tab]').forEach((el) => {
+      el.addEventListener('click', () => showTab(el.dataset.tab));
+    });
+
+    function updateAccordionHeight(item) {
+      const content = item.querySelector('.accordion-content');
+      const icon = item.querySelector('.accordion-icon');
+      if (item.classList.contains('open')) {
+        content.style.maxHeight = content.scrollHeight + 24 + 'px';
+        icon.textContent = '−';
+      } else {
+        content.style.maxHeight = '0px';
+        icon.textContent = '+';
+      }
+    }
+
+    function bindAccordion(container) {
+      container.querySelectorAll('.accordion-item').forEach((item) => {
+        updateAccordionHeight(item);
+        const trigger = item.querySelector('.accordion-trigger');
+        trigger.addEventListener('click', () => {
+          item.classList.toggle('open');
+          updateAccordionHeight(item);
+        });
+      });
+    }
+
+    bindAccordion(document.getElementById('skills'));
+
+    const projectsContainer = document.getElementById('projects-container');
+    myProjects.forEach((proj, index) => {
+      const item = document.createElement('div');
+      item.className = index === 0 ? 'accordion-item open' : 'accordion-item';
+      const tagsHtml = proj.tags.map((t) => `<span class="tag">${t}</span>`).join('');
+
+      item.innerHTML = `
+        <button class="accordion-trigger" type="button">
+          <span>${proj.title}</span>
+          <span class="accordion-icon">${index === 0 ? '−' : '+'}</span>
+        </button>
+        <div class="accordion-content">
+          <p class="project-desc">${proj.description}</p>
+          <div class="project-meta">${tagsHtml}</div>
+          <button class="project-link-btn" type="button" data-project-index="${index}">
+            View Project
+          </button>
+        </div>
+      `;
+      projectsContainer.appendChild(item);
+    });
+    bindAccordion(projectsContainer);
+
+    const modal = document.getElementById('projectModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDescription = document.getElementById('modalDescription');
+    const modalTags = document.getElementById('modalTags');
+    const modalActions = document.getElementById('modalActions');
+
+    projectsContainer.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-project-index]');
+      if (!btn) return;
+      const proj = myProjects[Number(btn.dataset.projectIndex)];
+      modalTitle.textContent = proj.title;
+      modalDescription.textContent = proj.description;
+      modalTags.innerHTML = proj.tags.map((t) => `<span class="tag">${t}</span>`).join('');
+
+      const buttonsHtml = (proj.repos || []).map((repo, i) => (
+        `<a href="${repo.url}" target="_blank" rel="noopener" class="${i === 0 ? 'btn-primary' : 'btn-secondary'}">${repo.label}</a>`
+      ));
+
+      if (proj.demo) {
+        buttonsHtml.push(
+          `<a href="${proj.demo}" target="_blank" rel="noopener" class="btn-secondary">Live Demo</a>`
+        );
+      }
+
+      modalActions.innerHTML = buttonsHtml.join('');
+      modal.classList.add('open');
+    });
+
+    document.getElementById('modalClose').addEventListener('click', () => {
+      modal.classList.remove('open');
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('open');
+    });
+
+    window.addEventListener('resize', () => {
+      document.querySelectorAll('.accordion-item.open').forEach(updateAccordionHeight);
+    });
+
+    // Constellation + Starfield Canvas
+    const canvas = document.getElementById('constellation');
+    const ctx = canvas.getContext('2d');
+    let nodes = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const count = Math.min(75, Math.max(35, Math.floor((canvas.width * canvas.height) / 26000)));
+      nodes = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        r: Math.random() * 1.8 + 0.8,
+        hue: Math.random() > 0.5 ? '34, 211, 238' : '168, 85, 247',
+      }));
+    }
+
+    function drawConstellation() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        a.x += a.vx;
+        a.y += a.vy;
+        if (a.x < 0 || a.x > canvas.width) a.vx *= -1;
+        if (a.y < 0 || a.y > canvas.height) a.vy *= -1;
+
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j];
+          const dx = a.x - b.x;
+          const dy = a.y - b.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 135) {
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.strokeStyle = `rgba(139, 92, 246, ${(1 - dist / 135) * 0.22})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+
+        ctx.beginPath();
+        ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${a.hue}, 0.85)`;
+        ctx.fill();
+      }
+
+      requestAnimationFrame(drawConstellation);
+    }
+
+    resizeCanvas();
+    drawConstellation();
+    window.addEventListener('resize', resizeCanvas);
+  </script>
+</body>
+</html>
